@@ -1,0 +1,27 @@
+# Ignore every build PDF except the flattened ones at the root and the assets
+*.pdf
+!/*.pdf
+!/assets/**/*.pdf
+
+.DS_Store
+**/.DS_Store
+/.vscode
+
+# Latex intermediate files
+*.aux
+*.bbl
+*.blg
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.fmt
+*.fot
+*.cb
+*.synctex.gz
+*.fdb_latexmk

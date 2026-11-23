@@ -1,0 +1,63 @@
+name: Docs Build
+# Compiles the report and every presentation when a PR targets main, then commits the PDFs flattened at the repository root.
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+    paths:
+      - "report/**"
+      - "presentations/**"
+      - "assets/**"
+      - ".github/workflows/docs-build.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-docs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+
+      - name: Compile LaTeX documents
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            report/main.tex
+            presentations/*/main.tex
+          work_in_root_file_dir: true
+        env:
+          BIBINPUTS: "../assets:"
+
+      - name: Move PDFs to the repository root
+        run: |
+          mv report/main.pdf report.pdf
+          for deck in presentations/*/; do
+            mv "${deck}main.pdf" "$(basename "$deck").pdf"
+          done
+
+      - name: Install preview generation dependencies
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
+      - name: Update report preview
+        run: pdftoppm -png -singlefile -f 1 report.pdf assets/report-preview
+
+      - name: Commit generated PDFs and preview
+        run: |
+          git config user.name "[GitHub Actions]LaTeX Builder Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- *.pdf assets/report-preview.png
+          if git diff --cached --quiet; then
+            echo "No generated file changes to commit"
+            exit 0
+          fi
+          git commit -m "docs: update generated PDFs and preview [skip ci]"
+          git push origin "HEAD:${{ github.event.pull_request.head.ref }}" || echo "Push failed (likely fork PR permissions or branch protections)."
