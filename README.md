@@ -36,7 +36,7 @@ cd presentations/scope && latexmk -pdf main.tex
 quantcoder-report/
 ├── report/                 # NeurIPS 2026 report
 │   ├── main.tex
-│   ├── report.pdf          # built by CI
+│   ├── report.pdf
 │   ├── neurips_2026.sty
 │   ├── preamble/           # packages.tex, commands.tex
 │   ├── sections/           # one file per section
@@ -44,7 +44,7 @@ quantcoder-report/
 │   └── results/tables/
 ├── presentations/
 │   ├── setup.tex           # Beamer theme and title block shared by every deck
-│   ├── scope/              # main.tex + frames/, scope.pdf built by CI
-│   └── final/              # main.tex, final.pdf built by CI
+│   ├── scope/              # main.tex, frames/, scope.pdf
+│   └── final/              # main.tex, final.pdf
 └── assets/                 # references.bib, logo, report preview
 ```
