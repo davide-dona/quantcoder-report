@@ -1,7 +1,5 @@
-# Ignore every build PDF except the flattened ones at the root and the assets
-*.pdf
-!/*.pdf
-!/assets/**/*.pdf
+# Ignore the local build PDFs
+main.pdf
 
 .DS_Store
 **/.DS_Store

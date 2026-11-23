@@ -1,5 +1,5 @@
 name: Docs Build
-# Compiles the report and every presentation when a PR targets main, then commits the PDFs flattened at the repository root.
+# Compiles the report and every presentation when a PR targets main, then commits each PDF next to its sources, named after its folder.
 on:
   pull_request:
     branches:
@@ -37,24 +37,24 @@ jobs:
         env:
           BIBINPUTS: "../assets:"
 
-      - name: Move PDFs to the repository root
+      - name: Rename PDFs after their folders
         run: |
-          mv report/main.pdf report.pdf
+          mv report/main.pdf report/report.pdf
           for deck in presentations/*/; do
-            mv "${deck}main.pdf" "$(basename "$deck").pdf"
+            mv "${deck}main.pdf" "${deck}$(basename "$deck").pdf"
           done
 
       - name: Install preview generation dependencies
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
 
       - name: Update report preview
-        run: pdftoppm -png -singlefile -f 1 report.pdf assets/report-preview
+        run: pdftoppm -png -singlefile -f 1 report/report.pdf assets/report-preview
 
       - name: Commit generated PDFs and preview
         run: |
           git config user.name "[GitHub Actions]LaTeX Builder Bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -- *.pdf assets/report-preview.png
+          git add -- report/report.pdf presentations/*/*.pdf assets/report-preview.png
           if git diff --cached --quiet; then
             echo "No generated file changes to commit"
             exit 0
