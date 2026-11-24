@@ -4,13 +4,13 @@ LaTeX sources of the report and the presentations for [quantcoder](https://githu
 
 <div align="center">
     <strong>
-        <a href="report.pdf">View Full Report (PDF)</a>
+        <a href="report/report.pdf">View Full Report (PDF)</a>
         &nbsp;·&nbsp;
-        <a href="scope.pdf">View Scope Presentation (PDF)</a>
+        <a href="presentations/scope/scope.pdf">View Scope Presentation (PDF)</a>
         &nbsp;·&nbsp;
-        <a href="final.pdf">View Final Presentation (PDF)</a>
+        <a href="presentations/final/final.pdf">View Final Presentation (PDF)</a>
     </strong><br><br>
-    <a href="report.pdf">
+    <a href="report/report.pdf">
         <img src="assets/report-preview.png" width="200" alt="Report preview">
     </a>
 </div>
@@ -23,7 +23,7 @@ LaTeX sources of the report and the presentations for [quantcoder](https://githu
 
 ## Building
 
-A pull request to `main` compiles every document and commits the PDFs at the repository root. To build one locally, run `latexmk` from its folder:
+A pull request to `main` compiles every document and commits each PDF next to its sources. To build one locally, run `latexmk` from its folder:
 
 ```bash
 cd report && BIBINPUTS=../assets: latexmk -pdf main.tex
@@ -36,6 +36,7 @@ cd presentations/scope && latexmk -pdf main.tex
 quantcoder-report/
 ├── report/                 # NeurIPS 2026 report
 │   ├── main.tex
+│   ├── report.pdf
 │   ├── neurips_2026.sty
 │   ├── preamble/           # packages.tex, commands.tex
 │   ├── sections/           # one file per section
@@ -43,10 +44,7 @@ quantcoder-report/
 │   └── results/tables/
 ├── presentations/
 │   ├── setup.tex           # Beamer theme and title block shared by every deck
-│   ├── scope/              # main.tex + frames/
-│   └── final/              # main.tex
-├── assets/                 # references.bib, logo, report preview
-├── report.pdf              # built by CI
-├── scope.pdf               # built by CI
-└── final.pdf               # built by CI
+│   ├── scope/              # main.tex, frames/, scope.pdf
+│   └── final/              # main.tex, final.pdf
+└── assets/                 # references.bib, logo, report preview
 ```
