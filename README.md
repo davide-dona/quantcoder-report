@@ -20,7 +20,7 @@ LaTeX sources of the report and the presentations for [quantcoder](https://githu
 
 ## Building
 
-Every push to `main` that changes a document compiles all of them and replaces the PDFs on the [`pdfs` release](https://github.com/davide-dona/quantcoder-report/releases/tag/pdfs). To build one locally, run `latexmk` from the repository root, so it reads `latexmkrc` and finds the shared bibliography:
+Every push to `main` that changes a document compiles all of them and replaces the PDFs on the [`pdfs` release](https://github.com/davide-dona/quantcoder-report/releases/tag/pdfs). To build one locally, run `latexmk` from the repository root, so it reads `latexmkrc` and finds the shared files in `assets/`:
 
 ```bash
 latexmk -cd -pdf report/main.tex
@@ -36,7 +36,7 @@ quantcoder-report/
 ├── report/                 # NeurIPS 2026 report
 │   ├── main.tex
 │   ├── neurips_2026.sty
-│   ├── preamble/           # packages.tex, commands.tex
+│   ├── preamble/           # packages.tex
 │   ├── sections/           # one file per section
 │   ├── figures/
 │   └── results/tables/
@@ -44,6 +44,6 @@ quantcoder-report/
 │   ├── setup.tex           # Beamer theme and title block shared by every deck
 │   ├── scope/              # main.tex, frames/
 │   └── final/              # main.tex
-├── assets/                 # references.bib (shared), logo
-└── latexmkrc               # adds assets/ to the BibTeX search path
+├── assets/                 # references.bib and commands.tex (shared), logo
+└── latexmkrc               # adds assets/ to the TeX and BibTeX search paths
 ```

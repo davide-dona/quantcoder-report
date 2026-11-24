@@ -1,3 +1,5 @@
-# Lets every document find assets/references.bib. Overleaf reads this file from the project root.
+# Lets every document find the shared files in assets/. Overleaf reads this file from the project root.
 use Cwd;
-$ENV{'BIBINPUTS'} = getcwd() . '/assets:' . ($ENV{'BIBINPUTS'} // '');
+my $assets = getcwd() . '/assets';
+$ENV{'TEXINPUTS'} = "$assets:" . ($ENV{'TEXINPUTS'} // '');
+$ENV{'BIBINPUTS'} = "$assets:" . ($ENV{'BIBINPUTS'} // '');

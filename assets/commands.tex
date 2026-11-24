@@ -1,0 +1,10 @@
+% Commands shared by the report and every presentation
+
+% Named todos: \davide{...} in the margin, \davide[inline]{...} in the text
+\usepackage[colorinlistoftodos]{todonotes}
+%\usepackage[disable]{todonotes}
+\makeatletter
+\@ifclassloaded{beamer}{\setuptodonotes{inline}}{}
+\makeatother
+\newcommand{\davide}[2][]{\todo[color=blue!20, #1]{\textbf{Davide:} #2}}
+\newcommand{\andrea}[2][]{\todo[color=orange!30, #1]{\textbf{Andrea:} #2}}
