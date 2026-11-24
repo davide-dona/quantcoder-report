@@ -27,6 +27,7 @@
 \usepackage{multirow}
 \usepackage{tikz}
 \input{commands}
+\input{metadata}
 %------------------------------------------------------------
 \titlegraphic{\includegraphics[height=1.5cm]{../../assets/logo/unitn.pdf}}
 
@@ -36,14 +37,9 @@
 \setbeamerfont{date}{size=\small}
 \setbeamerfont{institute}{size=\small}
 
-\title[QuantCoder]{Foundation Models:\\ \normalsize\textit{Towards Local Coding Agents: How Much Precision Does a Small Code LLM Really Need?}
-}
-\author[University of Trento]{%
-  Andrea Blushi\ \ --\ \ \small\texttt{andrea.blushi@studenti.unitn.it}\\
-  \small 264468\\
-  \and
-  Davide Don\`a\ \ --\ \ \small\texttt{davide.dona-1@studenti.unitn.it}\\
-  \small 264467
-}
-\institute[]{ University of Trento}
+\title[QuantCoder]{Foundation Models:\\ \normalsize\textit{\PaperTitle}}
+% Sets each author as one centered block, as NeurIPS does
+\newcommand{\AuthorBlock}[1]{\begin{tabular}[t]{c}#1\end{tabular}}
+\pdfstringdefDisableCommands{\def\AuthorBlock#1{#1}}
+\author[University of Trento]{\AuthorBlock{\AndreaBlushi} \and \AuthorBlock{\DavideDona}}
 \date[]{\MonthName\ \number\year}

@@ -44,6 +44,6 @@ quantcoder-report/
 │   ├── setup.tex           # Beamer theme and title block shared by every deck
 │   ├── scope/              # main.tex, frames/
 │   └── final/              # main.tex
-├── assets/                 # references.bib and commands.tex (shared), logo
+├── assets/                 # shared references.bib, commands.tex, metadata.tex (title, authors), logo
 └── latexmkrc               # adds assets/ to the TeX and BibTeX search paths
 ```
