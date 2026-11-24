@@ -1,8 +1,6 @@
 \usepackage{utopia}
 \usetheme{CambridgeUS}
 \usecolortheme{dolphin}
-\newcommand{\MonthName}{
-  \ifcase\month\or January\or February\or March\or April\or May\or June\or July\or August\or September\or October\or November\or December\fi}
 % set colors
 \definecolor{myNewColorA}{RGB}{150,12,35}
 \definecolor{myNewColorB}{RGB}{245,245,245} 
@@ -20,12 +18,15 @@
 
 \setbeamerfont{title}{size=\large}
 \setbeamerfont{subtitle}{size=\small}
-\setbeamerfont{author}{size=\small}
-\setbeamerfont{date}{size=\small}
+\setbeamerfont{author}{size=\footnotesize}
 
 \title[QuantCoder]{Foundation Models:\\ \normalsize\textit{\PaperTitle}}
-% Sets each author as one centered block, as NeurIPS does
-\newcommand{\AuthorBlock}[1]{\begin{tabular}[t]{c}#1\end{tabular}}
+% Sets the authors side by side as centered blocks, as NeurIPS does
+\newcommand{\AuthorBlock}[1]{\begin{tabular}[t]{@{}c@{}}#1\end{tabular}}
 \pdfstringdefDisableCommands{\def\AuthorBlock#1{#1}}
+\makeatletter
+\def\beamer@andtitle{\hspace{2.5em}}
+\makeatother
 \author[University of Trento]{\AuthorBlock{\AndreaBlushi} \and \AuthorBlock{\DavideDona}}
-\date[]{\MonthName\ \number\year}
+% Beamer shows today's date unless told otherwise
+\date{}
