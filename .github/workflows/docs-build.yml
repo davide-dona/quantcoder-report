@@ -33,9 +33,7 @@ jobs:
           root_file: |
             report/main.tex
             presentations/*/main.tex
-          work_in_root_file_dir: true
-        env:
-          BIBINPUTS: "../assets:"
+          args: -cd -pdf -file-line-error -halt-on-error -interaction=nonstopmode
 
       - name: Rename PDFs after their folders
         run: |

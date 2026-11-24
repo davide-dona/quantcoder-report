@@ -23,12 +23,14 @@ LaTeX sources of the report and the presentations for [quantcoder](https://githu
 
 ## Building
 
-A pull request to `main` compiles every document and commits each PDF next to its sources. To build one locally, run `latexmk` from its folder:
+A pull request to `main` compiles every document and commits each PDF next to its sources. To build one locally, run `latexmk` from the repository root, so it reads `latexmkrc` and finds the shared bibliography:
 
 ```bash
-cd report && BIBINPUTS=../assets: latexmk -pdf main.tex
-cd presentations/scope && latexmk -pdf main.tex
+latexmk -cd -pdf report/main.tex
+latexmk -cd -pdf presentations/scope/main.tex
 ```
+
+On Overleaf, pick the document to build under **Menu → Main document**.
 
 ## Repository Structure
 
@@ -46,5 +48,6 @@ quantcoder-report/
 │   ├── setup.tex           # Beamer theme and title block shared by every deck
 │   ├── scope/              # main.tex, frames/, scope.pdf
 │   └── final/              # main.tex, final.pdf
-└── assets/                 # references.bib, logo, report preview
+├── assets/                 # references.bib (shared), logo, report preview
+└── latexmkrc               # adds assets/ to the BibTeX search path
 ```
