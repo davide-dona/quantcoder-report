@@ -38,7 +38,7 @@ quantcoder-report/
 ├── report/                 # NeurIPS 2026 report
 │   ├── main.tex
 │   ├── neurips_2026.sty
-│   ├── preamble/           # packages.tex
+│   ├── preamble/           # packages.tex, commands.tex (named todos)
 │   ├── sections/           # one file per section
 │   ├── figures/
 │   └── results/tables/
@@ -46,7 +46,7 @@ quantcoder-report/
 │   ├── setup.tex           # Beamer theme and title block shared by every deck
 │   ├── scope/              # main.tex, frames/
 │   └── final/              # main.tex
-├── assets/                 # shared references.bib, commands.tex, metadata.tex (title, authors), logo
+├── assets/                 # shared by every document: references.bib, metadata.tex (title, authors), unitn-logo.pdf
 ├── .vscode/settings.json   # LaTeX Workshop recipe that loads latexmkrc
 └── latexmkrc               # adds assets/ to the search paths, puts build files in build/
 ```
