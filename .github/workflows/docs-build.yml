@@ -37,9 +37,9 @@ jobs:
       - name: Collect PDFs
         run: |
           mkdir dist
-          mv report/build/main.pdf dist/report.pdf
+          cp report/build/main.pdf dist/report.pdf
           for deck in presentations/*/; do
-            mv "${deck}build/main.pdf" "dist/$(basename "$deck").pdf"
+            cp "${deck}build/main.pdf" "dist/$(basename "$deck").pdf"
           done
 
       - name: Publish PDFs to the release
