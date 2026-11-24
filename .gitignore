@@ -1,5 +1,6 @@
-# Ignore the local build PDFs
-main.pdf
+# Ignore every build PDF except the assets
+*.pdf
+!/assets/**/*.pdf
 
 .DS_Store
 **/.DS_Store
