@@ -27,6 +27,8 @@ latexmk -cd -pdf report/main.tex
 latexmk -cd -pdf presentations/scope/main.tex
 ```
 
+Each PDF and its build files land in a `build/` folder next to the document. In VS Code, LaTeX Workshop picks up the same setup from `.vscode/settings.json`.
+
 On Overleaf, pick the document to build under **Menu → Main document**, and sync through **Menu → GitHub**: pull before you start editing, push when you are done.
 
 ## Repository Structure
@@ -45,5 +47,6 @@ quantcoder-report/
 │   ├── scope/              # main.tex, frames/
 │   └── final/              # main.tex
 ├── assets/                 # shared references.bib, commands.tex, metadata.tex (title, authors), logo
-└── latexmkrc               # adds assets/ to the TeX and BibTeX search paths
+├── .vscode/settings.json   # LaTeX Workshop recipe that loads latexmkrc
+└── latexmkrc               # adds assets/ to the search paths, puts build files in build/
 ```

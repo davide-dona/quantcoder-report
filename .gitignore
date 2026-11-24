@@ -1,26 +1,8 @@
-# Ignore every build PDF except the assets
+# Build files, which latexmkrc puts in each document's build/ folder
+build/
 *.pdf
 !/assets/**/*.pdf
 
 .DS_Store
-**/.DS_Store
-/.vscode
-
-# Latex intermediate files
-*.aux
-*.bbl
-*.blg
-*.lof
-*.log
-*.lot
-*.fls
-*.out
-*.toc
-*.nav
-*.snm
-*.vrb
-*.fmt
-*.fot
-*.cb
-*.synctex.gz
-*.fdb_latexmk
+/.vscode/*
+!/.vscode/settings.json
