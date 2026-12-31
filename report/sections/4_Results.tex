@@ -1,0 +1,93 @@
+\section{Results}
+\label{sec:experiments}
+
+This section presents our results, organized by research question.
+For RQ1, we focus on how far each quantized variant departs from its own \bfsixteen{} baseline, in both accuracy and fidelity.
+For RQ2, we compare models of different sizes that need similar memory.
+For RQ3, we look beyond accuracy at how the agent works: why it stops, how often it loops, and how often it produces malformed tool calls.
+Appendix~\ref{app:results} reports the full results for every variant.
+
+\paragraph{RQ1: Quality loss relative to \bfsixteen{}}
+\label{sec:rq1}
+
+Quantization has negligible impact at 8 bits, diverges sharply by method and scale at 4 bits, and degrades both methods severely at 3 bits (Figure~\ref{fig:rq1-scores}).
+
+At 8 bits, \awq{} and \gptq{} preserve \bfsixteen{} performance across all model sizes.
+At 4 bits, \awq{} largely maintains quality across scales, whereas \gptq{} incurs noticeable drops: 3.7--7.1\pp{} on \lcb{} across all sizes, and 22\pp{} on \swebench{} for both \qwenFourB{} and \qwenNineB{}.
+At 3 bits, quantization effects dominate, with accuracy losses spanning 6--48\pp{} across both benchmarks.
+Overall, model scale mitigates degradation below 8 bits, with the 27B model consistently proving most robust.
+
+Fidelity metrics follow the same trend, confirming higher alignment with \bfsixteen{} weights at larger scales (Figure~\ref{fig:rq1-fidelity}), but they do not reliably predict task accuracy.
+Although \gptq{} achieves lower KL divergence and token flip rates than \awq{} in every setting, it suffers larger accuracy drops at 4 bits on both benchmarks, with the 27B model on \swebench{} as the sole exception.
+
+\begin{figure}[t]
+    \centering
+    \resultfigure{figure_rq1_scores}
+    \caption{Accuracy change relative to \bfsixteen{}, on \lcb{} (top) and \swebench{} (bottom).
+        Error bars are 95\% paired bootstrap intervals.}
+    \label{fig:rq1-scores}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \resultfigure{figure_rq1_fidelity}
+    \caption{Fidelity of each variant to its \bfsixteen{} baseline on held-out code.}
+    \label{fig:rq1-fidelity}
+\end{figure}
+
+\paragraph{RQ2: Larger and quantized, or smaller and precise}
+\label{sec:rq2}
+
+While a larger 4-bit model generally outperforms a smaller full-precision alternative, this advantage largely vanishes at 3 bits (Figure~\ref{fig:rq2-memory}).
+Table~\ref{tab:rq2-pairs} compares each larger model at 4 and 3 bits with the next smaller one at \bfsixteen{}, which needs similar memory.
+
+On \lcb{}, the pattern holds for both sizes and both methods.
+At 4 bits, the 9B model uses slightly less memory than the \bfsixteen{} 4B model, yet scores 4.9\pp{} higher with \gptq{} and 8.5\pp{} higher with \awq{}.
+At 3 bits, only the 27B \gptq{} variant keeps pace with its smaller counterpart; every other variant falls behind.
+
+On \swebench{}, the 27B model follows the same pattern, though with a much wider margin at 4 bits.
+By contrast, the 9B model fails to outperform the 4B model even at 4 bits, matching it with \awq{} and falling clearly behind with \gptq{}.
+This is likely because the two models perform similarly at \bfsixteen{} (30\% vs.\ 32\%), leaving the larger model with no headroom to offset quantization loss.
+
+\begin{figure}[t]
+    \centering
+    \resultfigure{figure_rq2_memory}
+    \caption{Accuracy against memory on \lcb{} (left) and \swebench{} (right).
+        Error bars are 95\% bootstrap intervals.}
+    \label{fig:rq2-memory}
+\end{figure}
+
+\begin{table}[t]
+    \centering
+    \caption{Larger quantized models against smaller ones at \bfsixteen{}, with similar memory.
+        $\Delta$ is larger minus smaller, $\pm$ the half-width of the 95\% paired bootstrap interval.}
+    \label{tab:rq2-pairs}
+    \small
+    \resulttable{table_rq2_pairs}
+\end{table}
+
+\paragraph{RQ3: The agentic workflow}
+\label{sec:rq3}
+
+The agentic workflow follows the same trend as accuracy: it holds at 8 bits and breaks down at 3 bits, while at 4 bits the outcome depends on method and scale.
+Table~\ref{tab:rq3-workflow} reports the results for the 27B model, and Table~\ref{tab:app-workflow} in the appendix reports those for all three sizes.
+
+The two smaller models already struggle at full precision: \qwenFourB{} and \qwenNineB{} submit a patch in only 21 and 24 of the 50 tasks.
+Since that makes the effect of quantization harder to isolate, we focus our comparison on the 27B model.
+
+At both 8 and 4 bits, the 27B model preserves its workflow with either method: it submits 43--47 patches, with at most 2 tasks containing a loop and at most 1 containing a malformed call.
+At 3 bits, submissions drop to 32 with \gptq{} and 20 with \awq{}, and 13 of the latter are empty.
+Both problems also become more frequent: malformed calls rise from 1 task to 10 with \gptq{} and 7 with \awq{}, and loops from 0 to 3 and 13, respectively.
+
+The smaller models show the same problems earlier and more severely (Table~\ref{tab:app-workflow}).
+At 4 bits, loops rise from 4 to 16 tasks for \qwenNineB{} with \gptq{}, and malformed calls from 7 to 37 for \qwenFourB{} with \awq{}.
+At 3 bits, neither model submits a single patch.
+
+\begin{table}[t]
+    \centering
+    \caption{Agent behavior of \qwenTwentySevenB{} on \swebench{}, as number of tasks out of 50.
+        Table~\ref{tab:app-workflow} reports all model sizes.}
+    \label{tab:rq3-workflow}
+    \small
+    \resulttable{table_rq3_workflow}
+\end{table}

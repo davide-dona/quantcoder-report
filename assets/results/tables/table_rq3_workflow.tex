@@ -1,0 +1,15 @@
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ &  & \multicolumn{3}{c}{Exit reason} & \multicolumn{2}{c}{Tasks with} &  \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-7}
+Precision & Method & Submit & Format errors & Response timeout & Loop & Malformed call & Resolved \\
+\midrule
+BF16 & - & 45 & 0 & 4 & 0 & 1 & 28 \\
+W8 & GPTQ & 43 & 0 & 6 & 1 & 0 & 28 \\
+W8 & AWQ & 45 & 0 & 3 & 1 & 1 & 30 \\
+W4 & GPTQ & 47 & 0 & 1 & 2 & 1 & 30 \\
+W4 & AWQ & 46 & 0 & 3 & 0 & 1 & 28 \\
+W3 & GPTQ & 32 & 3 & 4 & 3 & 10 & 22 \\
+W3 & AWQ & 20 & 3 & 6 & 13 & 7 & 4 \\
+\bottomrule
+\end{tabular}

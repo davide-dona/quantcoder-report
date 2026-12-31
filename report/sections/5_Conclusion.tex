@@ -1,0 +1,14 @@
+\section{Discussion and Conclusion}
+\label{sec:conclusion}
+
+We have presented an empirical evaluation of PTQ for local coding agents, measuring how lower precision affects single-turn coding and agentic workflows.
+Our findings indicate that 4-bit quantization offers a practical balance between accuracy and memory, at which a larger model can outperform a smaller full-precision one.
+Furthermore, the differences between \lcb{} and \swebench{} results show that single-turn accuracy alone does not describe how quantized coding agents behave.
+
+Compute constraints restricted our evaluation to small benchmark subsets and a single agentic run per variant, limiting statistical significance.
+Budget caps also excluded larger models, which typically exhibit the strongest agentic behavior.
+In addition, our minimal bash-only harness differs from the richer ones developers use in practice, whose dedicated tools could mitigate the misbehavior we observed.
+Finally, because both benchmarks are Python-only, they cannot reveal whether quantization disproportionately degrades less common languages.
+Addressing these limitations, and extending the study to other model families and quantization methods, would establish how far our findings generalize.
+
+Overall, our work shows that capable coding agents can be brought closer to consumer hardware, keeping code private and under the developer's control.

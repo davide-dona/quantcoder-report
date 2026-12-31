@@ -1,0 +1,26 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Recent advancements in Large Language Models (LLMs) have shifted their role in software engineering from basic code completion~\citep{chenEvaluatingLargeLanguage2021} to autonomous agents capable of repository navigation, command execution, and iterative debugging~\citep{houLargeLanguageModels2024,yangSWEagentAgentComputerInterfaces2024}.
+While cloud-based solutions remain prevalent, local deployment offers several key advantages: it safeguards proprietary code and data~\citep{zhengReviewEdgeLarge2025}, eliminates recurring API costs~\citep{chenFrugalGPTHowUse2023}, removes network dependencies~\citep{zhengReviewEdgeLarge2025}, and gives developers full control over both the model~\citep{chenHowChatGPTsBehavior2023} and the execution environment.
+Despite these advantages, local deployment is constrained by the substantial memory required by models capable of reliable agentic behavior: the weights of \qwen{}-397B-A17B~\citep{qwenteamQwen35NativeMultimodal2026} occupy about 752\,GiB in \bfsixteen{}, more than nine 80\,GiB A100s, and even the dense \qwenTwentySevenB{} needs about 52\,GiB.
+
+To bridge this resource gap and democratize capable coding agents~\citep{segerDemocratisingAIMultiple2023}, quantization has emerged as a primary solution~\citep{zhuSurveyModelCompression2024}.
+By mapping a model's parameters from high-precision values (e.g., \bfsixteen{}) to a small set of lower-precision ones (e.g., 8 or 4 bits), quantization substantially reduces the model's memory footprint, allowing larger models to fit on consumer hardware.
+However, this reduced precision introduces approximation errors that can degrade model performance.
+
+Even though several works have studied the effect of quantization techniques on LLMs~\citep{liEvaluatingQuantizedLarge2024,jinComprehensiveEvaluationQuantization2024,zhengEmpiricalStudyQwen32025}, their effect on agentic coding tasks has not yet been adequately explored.
+In this work, we focus on filling this gap by answering the following research questions:
+\begin{description}
+    \item[RQ1] How much quality do coding models lose when quantized, and at what bit width does the loss become detectable?
+    \item[RQ2] Under a fixed VRAM budget, does a larger quantized model beat a smaller model at higher precision?
+    \item[RQ3] Beyond accuracy, does quantization change the agentic workflow?
+\end{description}
+
+To answer these questions, we benchmark three \qwen{} models (\qwenFourB{}, \qwenNineB{}, and \qwenTwentySevenB{}) quantized with \gptq{}~\citep{frantarGPTQAccuratePostTraining2023} and \awq{}~\citep{linAWQActivationawareWeight2026} at 8, 4, and 3 bits.
+We evaluate each variant on \lcb{}~\citep{jainLiveCodeBenchHolisticContamination2024} for single-turn code generation and on \swebench{}~\citep{jimenezSWEbenchCanLanguage2024} for agentic workflows, also relating its scores to its memory footprint.
+Because accuracy alone can mask behavioral shifts, we additionally report distance metrics relative to the \bfsixteen{} baseline, following \citet{duttaAccuracyNotAll2024}.
+
+Our empirical findings show that 8-bit quantization preserves baseline performance, whereas 4-bit outcomes vary with model size and quantization method.
+At 3 bits, accuracy degrades across all models, causing agentic workflows to fail.
+Overall, larger quantized models outperform smaller full-precision ones until compression causes severe degradation, with our results indicating 4-bit precision as the practical limit.

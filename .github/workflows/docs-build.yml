@@ -1,0 +1,54 @@
+name: Docs Build
+# Compiles the report and every presentation on each push to main, then replaces the PDFs on the "pdfs" release.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "report/**"
+      - "presentations/**"
+      - "assets/**"
+      - "latexmkrc"
+      - ".github/workflows/docs-build.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-build
+  cancel-in-progress: true
+
+jobs:
+  build-docs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX documents
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            report/main.tex
+            presentations/*/main.tex
+          args: -cd -pdf -file-line-error -halt-on-error -interaction=nonstopmode
+
+      - name: Collect PDFs
+        run: |
+          mkdir dist
+          cp report/build/main.pdf dist/report.pdf
+          for deck in presentations/*/; do
+            cp "${deck}build/main.pdf" "dist/$(basename "$deck").pdf"
+          done
+
+      - name: Publish PDFs to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag -f pdfs
+          git push -f origin refs/tags/pdfs
+          if ! gh release view pdfs > /dev/null 2>&1; then
+            gh release create pdfs --title "Latest PDFs" --notes "Built from main on every push that changes the documents."
+          fi
+          gh release upload pdfs dist/*.pdf --clobber

@@ -1,0 +1,36 @@
+\usepackage{utopia}
+\usetheme{CambridgeUS}
+\usecolortheme{dolphin}
+% set colors
+\definecolor{myNewColorA}{RGB}{150,12,35}
+\definecolor{myNewColorB}{RGB}{245,245,245} 
+\definecolor{myNewColorC}{RGB}{200,200,200}
+\setbeamercolor*{palette primary}{bg=myNewColorC}
+\setbeamercolor*{palette secondary}{bg=myNewColorB}
+\setbeamercolor*{palette tertiary}{bg=myNewColorA, fg = white}
+\setbeamercolor*{titlelike}{fg=myNewColorA}
+\setbeamercolor*{title}{bg=myNewColorA, fg = white}
+\setbeamercolor*{item}{fg=myNewColorA}
+\usefonttheme{professionalfonts}
+% Citations in the same author-year style as the report; a deck that cites ends with a frame holding \bibliography{references}
+\usepackage{natbib}
+\bibliographystyle{plainnat}
+\input{metadata}
+\input{commands}
+%------------------------------------------------------------
+\titlegraphic{\includegraphics[height=1.5cm]{unitn-logo}}
+
+\setbeamerfont{title}{size=\large}
+\setbeamerfont{subtitle}{size=\small}
+\setbeamerfont{author}{size=\footnotesize}
+
+\title[QuantCoder]{Foundation Models:\\ \normalsize\textit{\PaperTitle}}
+% Sets the authors side by side as centered blocks, as NeurIPS does
+\newcommand{\AuthorBlock}[1]{\begin{tabular}[t]{@{}c@{}}#1\end{tabular}}
+\pdfstringdefDisableCommands{\def\AuthorBlock#1{#1}}
+\makeatletter
+\def\beamer@andtitle{\hspace{2.5em}}
+\makeatother
+\author[University of Trento]{\AuthorBlock{\AndreaBlushi} \and \AuthorBlock{\DavideDona}}
+% Beamer shows today's date unless told otherwise
+\date{}

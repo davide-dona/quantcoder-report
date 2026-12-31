@@ -1,0 +1,9 @@
+# Build files, which latexmkrc puts in each document's build/ folder
+build/
+*.pdf
+!/assets/*.pdf
+!/assets/results/figures/*.pdf
+
+.DS_Store
+/.vscode/*
+!/.vscode/settings.json

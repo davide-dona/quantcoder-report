@@ -1,0 +1,55 @@
+\section{AI Use}
+\label{app:ai-use}
+
+Artificial intelligence (AI) tools were utilized to assist with software development, identification of background literature on statistical analysis, and polishing of the writing.
+
+\section{Full Results}
+\label{app:results}
+
+\begin{table}[h]
+    \centering
+    \caption{Fidelity of each variant to its \bfsixteen{} baseline on held-out code: perplexity averaged over tokens (prompt included), KL divergence, and token flips.}
+    \label{tab:app-fidelity}
+    \small
+    \resulttable{table_appendix_fidelity}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \caption{\lcb{} accuracy scores, with the half-width of the 95\% bootstrap interval and flips from \bfsixteen{}.}
+    \label{tab:app-livecodebench}
+    \small
+    \resulttable{table_appendix_livecodebench}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \caption{Share of each outcome among sampled \lcb{} responses: generation cut off at the 32,768-token limit (output limit), no code produced, code failing to parse (syntax error), incorrect test output (wrong answer), runtime errors, and response timeouts (time limit).}
+    \label{tab:app-livecodebench-outcomes}
+    \small
+    \resulttable{table_appendix_livecodebench_errors}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \caption{Agent behavior on \swebench{}, including resolved rate with the half-width of its 95\% bootstrap interval, task-level flips, submission rate, exit reasons, and empty submissions as a share of all tasks.}
+    \label{tab:app-swe-bench}
+    \small
+    \resulttable{table_appendix_swe_bench}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \caption{Agent behavior of every variant on \swebench{}, as number of tasks out of 50.}
+    \label{tab:app-workflow}
+    \small
+    \resulttable{table_appendix_workflow}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \caption{\swebench{} model requests and output tokens per task, averaged over shared tasks, with differences from \bfsixteen{} and the half-width of the 95\% paired bootstrap interval.}
+    \label{tab:app-swe-bench-effort}
+    \small
+    \resulttable{table_appendix_swe_bench_effort}
+\end{table}

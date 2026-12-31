@@ -1,0 +1,34 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Quantization}
+
+Quantization methods fall into two categories.
+Quantization-Aware Training (QAT) quantizes models during extensive retraining, using some approximate differentiation mechanism for the rounding operation.
+This allows for higher accuracy even at lower bit precision, at the expense of retraining the network.
+Post-Training Quantization (PTQ) instead quantizes a pretrained model without retraining, using at most a small calibration set to adjust the weights~\citep{zhuSurveyModelCompression2024}.
+\gptq{}~\citep{frantarGPTQAccuratePostTraining2023} quantizes each layer independently, processing the weights one column at a time and updating the remaining ones to compensate for the error, using second-order information from the calibration data.
+\awq{}~\citep{linAWQActivationawareWeight2026} instead protects the most salient weight channels, identified by activations, by scaling them up.
+
+\paragraph{Benchmarks for Compressed Models}
+
+Recent works have already studied the effect of quantization on LLM benchmarks~\citep{liEvaluatingQuantizedLarge2024, jinComprehensiveEvaluationQuantization2024, zhengEmpiricalStudyQwen32025}.
+\citet{zhengEmpiricalStudyQwen32025} systematically evaluate models under five post-training methods, spanning multiple bit widths.
+However, their benchmark is limited to single-pass language and reasoning tasks, which leaves both agentic and coding abilities untested.
+\citet{dongCanCompressedLLMs2025} extend the evaluation by including tasks that cover tool use, workflow generation, long-context understanding, and real-world applications.
+While coding is included, it is limited to single-pass, next-line code completion, scored by textual similarity to a reference solution rather than by executing the generated code.
+\citet{nyamsurenEvaluatingQuantizedLarge2024} compares quantized 7B code models with smaller unquantized ones, finding that at 4 bits they considerably outperform 1.3B to 3B models with a similar memory footprint.
+However, the evaluation covers only single-pass code generation in Lua, with quantized models limited to 7B parameters.
+\citet{mehboobAccuracyHowQuantization2026} evaluate models as coding agents on OJBench~\citep{wangOJBenchCompetitionLevel2026}.
+This benchmark provides an isolated environment where agents iteratively solve problems using executors.
+Their setup leaves three gaps:
+    (1) accuracy is not related to the models' memory footprint, a key constraint when running them locally;
+    (2) the agent has at most five calls per problem, which is too few to test long workflows in which errors accumulate;
+    (3) the models are quantized only to 4 bits, leaving unexplored how coding agents' performance scales with bit width.
+
+\paragraph{Metrics Beyond Accuracy}
+
+Quantized LLMs are typically validated under the assumption that preserved accuracy implies behavioral equivalence.
+\citet{duttaAccuracyNotAll2024} evaluate this premise, showing that even when accuracy loss is negligible, individual predictions still shift between the baseline and compressed models.
+Since the goal is to mimic the baseline, a quantized model should be judged by its behavioral distance from it, not by accuracy alone.
+To quantify this divergence, they propose \textit{distance metrics} (flips and KL divergence) that complement accuracy to give a comprehensive view of LLM compression quality.

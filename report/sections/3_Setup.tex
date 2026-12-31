@@ -1,0 +1,51 @@
+\section{Experimental Setup}
+\label{sec:method}
+
+All the material for reproducing the experiments can be retrieved from \url{https://github.com/davide-dona/quantcoder}.
+
+\paragraph{Models}
+
+We study three models of the \qwen{} family~\citep{qwenteamQwen35NativeMultimodal2026}: \qwenFourB{}, \qwenNineB{}, and \qwenTwentySevenB{}\urlfootnote{https://huggingface.co/collections/Qwen/qwen35-6992e3053c019221cf2d725f}.
+These open-weight models are strong at coding and remain locally deployable after quantization.
+Staying within one family isolates quantization effects from architectural and training differences, while the size spacing supports the memory-matched comparisons in RQ2.
+
+\paragraph{Quantization Protocol}
+
+To assess quantization, we consider two widely adopted PTQ methods, \gptq{} and \awq{}, using the default implementations provided by \texttt{llm-compressor}\urlfootnote{https://github.com/vllm-project/llm-compressor}.
+We apply weight-only quantization at 8, 4, and 3 bits with a group size of 128.
+To ensure a fair comparison, both methods share the same calibration set: 256 samples from the code instruction dataset \ossinstruct{}~\citep{weiMagicoderEmpoweringCode2024}, each truncated to a maximum length of 2,048 tokens.
+
+\paragraph{Benchmarks}
+
+Every model is served with vLLM~\citep{kwonEfficientMemoryManagement2023}, with a maximum context of 131,072 tokens and thinking disabled.
+
+\lcb{}~\citep{jainLiveCodeBenchHolisticContamination2024}, in its code generation scenario, provides single-turn coding problems.
+Specifically, we evaluate on the February-May 2025 subset\urlfootnote{https://huggingface.co/datasets/livecodebench/code_generation_lite} (131 problems), sampling 10 responses per problem using Qwen's recommended settings (temperature 0.7, top-$p$ 0.8, top-$k$ 20, presence penalty 1.5).
+In order to compute flips, we generate one greedy response per problem, ensuring that any change in outcome relative to the baseline stems from quantization rather than sampling noise.
+
+\swebench{}~\citep{jimenezSWEbenchCanLanguage2024} provides real GitHub issues, each solved by submitting a patch to the repository's code.
+We evaluate on its 50-task Verified Mini subset\urlfootnote{https://huggingface.co/datasets/MariusHobbhahn/swe-bench-verified-mini}, using mini-swe-agent\urlfootnote{https://github.com/SWE-agent/mini-swe-agent}~\citep{yangSWEagentAgentComputerInterfaces2024} as the agent harness, under greedy decoding in an isolated environment.
+With a maximum of 250 model requests, each limited to 10 minutes, the agent acts through a single bash tool that enables it to perform multiple operations.
+
+KL divergence is only meaningful when both models predict from the same context.
+On the benchmarks, each model conditions on its own output, so after the first differing token, quantization effects become confounded with context drift.
+We therefore feed both models the same fixed text: 256 \ossinstruct{} samples held out from calibration (referred to as \textit{Fidelity}), so that their next-token distributions are compared on identical contexts.
+
+\paragraph{Evaluation Metrics}
+
+On \lcb{}, a response is correct when it passes all the tests of its problem.
+Over 10 sampled responses, we report pass@$k$ (\%) for $k \in \{1, 5, 10\}$ with 95\% bootstrap intervals over problems, referring to pass@1 as accuracy.
+We count flips (\%) as the share of problems whose greedy verdict changes from the \bfsixteen{} baseline's, in each direction (to fail and to pass).
+
+On \swebench{}, a task is resolved when the agent's final patch passes the tests.
+We report accuracy as the resolved rate (\%) with a 95\% bootstrap interval, and task-level flips analogous to those on \lcb{}.
+To analyze agentic behavior, we report the share of tasks ending in:
+    (1) submission, whether or not the patch resolves the task,
+    (2) three consecutive responses with a missing or invalid tool call (format errors),
+    or (3) a model request exceeding the time limit (response timeout).
+We also report the share of tasks with at least one malformed response, as well as those with a loop (i.e., at least 10 consecutive identical tool calls).
+
+For Fidelity, we report the full-vocabulary KL divergence from the \bfsixteen{} baseline to the variant ($10^{-3}$ nats) and the token flip rate (\%), defined as the share of positions where the two models' most likely next tokens differ.
+Both metrics are averaged over all tokens in the held-out set, including the prompt.
+
+Finally, we define the memory of a variant (GiB) as vLLM's reported weight memory plus the cache that a single request at the full 131,072-token context requires, computed from the model architecture.

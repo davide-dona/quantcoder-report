@@ -1,0 +1,7 @@
+LLM-based coding agents are increasingly essential for software development, yet their large memory and bandwidth requirements hinder local deployment.
+Quantization reduces this footprint by lowering parameter precision, often at the expense of accuracy.
+While this trade-off is well studied, few works examine coding and agentic workflows.
+We address this gap by evaluating three \qwen{} models across multiple quantization settings, on single-turn code generation and agentic issue solving.
+We find that coding agents tolerate moderate quantization well, especially at larger scales, before suffering sharp drops at lower bit widths.
+Under tight memory budgets, a larger quantized model generally outperforms a smaller full-precision one.
+These findings highlight the need for quantization research targeting agentic workflows to make local coding agents a truly usable tool for developers.
