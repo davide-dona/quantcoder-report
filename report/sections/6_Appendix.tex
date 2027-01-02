@@ -8,7 +8,7 @@ Artificial intelligence (AI) tools were utilized to assist with software develop
 
 \begin{table}[h]
     \centering
-    \caption{Memory of each variant, as the weights plus the cache of one request at the full context, and its fidelity to the \bfsixteen{} baseline on held-out code. Perplexity is averaged over all tokens, prompt included.}
+    \caption{Memory and fidelity of every variant. Cache is the memory of one request at the full context. Fidelity is measured against the \bfsixteen{} baseline on held-out code, and perplexity is averaged over all tokens, including the prompt.}
     \label{tab:app-memory-fidelity}
     \small
     \resulttable{table_appendix_memory_fidelity}
@@ -16,7 +16,7 @@ Artificial intelligence (AI) tools were utilized to assist with software develop
 
 \begin{table}[h]
     \centering
-    \caption{Accuracy change relative to \bfsixteen{}, $\pm$ the half-width of the 95\% paired bootstrap interval. These are the values of Figure~\ref{fig:rq1-scores}.}
+    \caption{Accuracy change of every variant relative to \bfsixteen{}. Figure~\ref{fig:rq1-scores} plots the same data. Values after $\pm$ are half-widths of 95\% paired bootstrap intervals.}
     \label{tab:app-accuracy-differences}
     \small
     \resulttable{table_appendix_accuracy_differences}
@@ -24,7 +24,7 @@ Artificial intelligence (AI) tools were utilized to assist with software develop
 
 \begin{table}[h]
     \centering
-    \caption{\lcb{} scores. Sampled columns cover 10 responses per problem, $\pm$ the half-width of the 95\% bootstrap interval; greedy columns cover one, with the flips from \bfsixteen{} to fail and to pass. Output tokens are the mean per sampled response.}
+    \caption{\lcb{} scores of every variant. Sampled scores use 10 responses per problem and greedy scores use one. To fail and To pass are the shares of problems whose greedy result changes relative to \bfsixteen{}. Output tokens are averaged over sampled responses. Values after $\pm$ are half-widths of 95\% bootstrap intervals.}
     \label{tab:app-livecodebench-scores}
     \small
     \resulttable{table_appendix_livecodebench_scores}
@@ -32,7 +32,7 @@ Artificial intelligence (AI) tools were utilized to assist with software develop
 
 \begin{table}[h]
     \centering
-    \caption{Share of each outcome among sampled \lcb{} responses: generation cut off at the 32,768-token limit (output limit), no code produced, code failing to parse (syntax error), incorrect test output (wrong answer), runtime errors, and response timeouts (time limit).}
+    \caption{Outcomes of sampled \lcb{} responses for every variant. Output limit denotes responses cut off at 32,768 tokens, and syntax error denotes code that fails to parse.}
     \label{tab:app-livecodebench-outcomes}
     \small
     \resulttable{table_appendix_livecodebench_outcomes}
@@ -40,7 +40,7 @@ Artificial intelligence (AI) tools were utilized to assist with software develop
 
 \begin{table}[h]
     \centering
-    \caption{\swebench{} accuracy $\pm$ the half-width of the 95\% bootstrap interval, flips from \bfsixteen{}, and the outcome of the 50 patches. Patches that the evaluation harness failed to grade (error), all from \qwenNineB{} variants including \bfsixteen{}, count as not resolved. With no task resolved, the bootstrap interval collapses to zero, which does not mean the accuracy is certain.}
+    \caption{\swebench{} scores of every variant. To fail and To pass are the shares of tasks whose result changes relative to \bfsixteen{}. Error counts patches that the evaluation harness failed to grade, which are treated as not resolved. Values after $\pm$ are half-widths of 95\% bootstrap intervals.}
     \label{tab:app-swe-bench-scores}
     \small
     \resulttable{table_appendix_swe_bench_scores}
@@ -56,7 +56,7 @@ Artificial intelligence (AI) tools were utilized to assist with software develop
 
 \begin{table}[h]
     \centering
-    \caption{Agent effort on \swebench{}, averaged over all 50 tasks. Input tokens are summed over the requests of a task, each of which resends the conversation so far. Low values can reflect runs that failed early rather than efficient ones.}
+    \caption{Agent effort of every variant on \swebench{}, averaged over 50 tasks. Input tokens are summed over all requests of a task, each of which resends the conversation so far.}
     \label{tab:app-swe-bench-effort}
     \small
     \resulttable{table_appendix_swe_bench_effort}
