@@ -1,0 +1,31 @@
+\begin{tabular}{@{}lllccccccccc@{}}
+\toprule
+ &  &  & \multicolumn{6}{c}{Exit reason} & \multicolumn{3}{c}{Tasks with} \\
+\cmidrule(lr){4-9} \cmidrule(lr){10-12}
+Model & Precision & Method & Submission & \begin{tabular}[b]{@{}c@{}}Request \\ limit\end{tabular} & \begin{tabular}[b]{@{}c@{}}Context \\ limit\end{tabular} & \begin{tabular}[b]{@{}c@{}}Format \\ errors\end{tabular} & \begin{tabular}[b]{@{}c@{}}Response \\ timeout\end{tabular} & Other & Loop & \begin{tabular}[b]{@{}c@{}}Malformed \\ call\end{tabular} & \begin{tabular}[b]{@{}c@{}}Empty \\ submission\end{tabular} \\
+\midrule
+\multirow{7}{*}{Qwen3.5-4B} & BF16 & - & 21 & 15 & \phantom{12}\llap{3} & \phantom{11}\llap{2} & \phantom{47}\llap{9} & 0 & \phantom{12}\llap{9} & \phantom{37}\llap{7} & \phantom{13}\llap{1} \\
+ & W8 & GPTQ & \phantom{21}\llap{22} & \phantom{15}\llap{19} & \phantom{12}\llap{7} & \phantom{11}\llap{2} & \phantom{47}\llap{0} & 0 & 12 & \phantom{37}\llap{9} & \phantom{13}\llap{0} \\
+ & W8 & AWQ & 21 & \phantom{15}\llap{13} & \phantom{12}\llap{6} & \phantom{11}\llap{2} & \phantom{47}\llap{8} & 0 & \phantom{12}\llap{17} & \phantom{37}\llap{5} & \phantom{13}\llap{1} \\
+ & W4 & GPTQ & \phantom{21}\llap{9} & \phantom{15}\llap{23} & 12 & \phantom{11}\llap{1} & \phantom{47}\llap{5} & 0 & \phantom{12}\llap{17} & \phantom{37}\llap{8} & \phantom{13}\llap{0} \\
+ & W4 & AWQ & \phantom{21}\llap{11} & \phantom{15}\llap{20} & \phantom{12}\llap{4} & 11 & \phantom{47}\llap{4} & 0 & \phantom{12}\llap{19} & 37 & \phantom{13}\llap{0} \\
+ & W3 & GPTQ & \phantom{21}\llap{0} & \phantom{15}\llap{1} & \phantom{12}\llap{0} & \phantom{11}\llap{40} & \phantom{47}\llap{9} & 0 & \phantom{12}\llap{1} & \phantom{37}\llap{49} & \phantom{13}\llap{0} \\
+ & W3 & AWQ & \phantom{21}\llap{0} & \phantom{15}\llap{1} & \phantom{12}\llap{0} & \phantom{11}\llap{2} & 47 & 0 & \phantom{12}\llap{2} & \phantom{37}\llap{18} & \phantom{13}\llap{0} \\
+\midrule
+\multirow{7}{*}{Qwen3.5-9B} & BF16 & - & \phantom{21}\llap{24} & \phantom{15}\llap{5} & \phantom{12}\llap{4} & \phantom{11}\llap{0} & \phantom{47}\llap{17} & 0 & \phantom{12}\llap{4} & \phantom{37}\llap{2} & \phantom{13}\llap{0} \\
+ & W8 & GPTQ & \phantom{21}\llap{26} & \phantom{15}\llap{8} & \phantom{12}\llap{3} & \phantom{11}\llap{1} & \phantom{47}\llap{12} & 0 & \phantom{12}\llap{6} & \phantom{37}\llap{3} & \phantom{13}\llap{0} \\
+ & W8 & AWQ & \phantom{21}\llap{28} & \phantom{15}\llap{4} & \phantom{12}\llap{8} & \phantom{11}\llap{1} & \phantom{47}\llap{9} & 0 & \phantom{12}\llap{8} & \phantom{37}\llap{6} & \phantom{13}\llap{2} \\
+ & W4 & GPTQ & \phantom{21}\llap{6} & \phantom{15}\llap{23} & \phantom{12}\llap{3} & \phantom{11}\llap{5} & \phantom{47}\llap{12} & \phantom{0}\llap{1} & \phantom{12}\llap{16} & \phantom{37}\llap{12} & \phantom{13}\llap{1} \\
+ & W4 & AWQ & \phantom{21}\llap{27} & \phantom{15}\llap{5} & \phantom{12}\llap{4} & \phantom{11}\llap{2} & \phantom{47}\llap{12} & 0 & \phantom{12}\llap{5} & \phantom{37}\llap{14} & \phantom{13}\llap{1} \\
+ & W3 & GPTQ & \phantom{21}\llap{0} & \phantom{15}\llap{18} & \phantom{12}\llap{6} & \phantom{11}\llap{25} & \phantom{47}\llap{1} & 0 & \phantom{12}\llap{23} & \phantom{37}\llap{48} & \phantom{13}\llap{0} \\
+ & W3 & AWQ & \phantom{21}\llap{0} & \phantom{15}\llap{11} & \phantom{12}\llap{3} & \phantom{11}\llap{29} & \phantom{47}\llap{7} & 0 & \phantom{12}\llap{14} & \phantom{37}\llap{46} & \phantom{13}\llap{0} \\
+\midrule
+\multirow{7}{*}{Qwen3.5-27B} & BF16 & - & \phantom{21}\llap{45} & \phantom{15}\llap{1} & \phantom{12}\llap{0} & \phantom{11}\llap{0} & \phantom{47}\llap{4} & 0 & \phantom{12}\llap{0} & \phantom{37}\llap{1} & \phantom{13}\llap{0} \\
+ & W8 & GPTQ & \phantom{21}\llap{43} & \phantom{15}\llap{1} & \phantom{12}\llap{0} & \phantom{11}\llap{0} & \phantom{47}\llap{6} & 0 & \phantom{12}\llap{1} & \phantom{37}\llap{0} & \phantom{13}\llap{0} \\
+ & W8 & AWQ & \phantom{21}\llap{45} & \phantom{15}\llap{1} & \phantom{12}\llap{1} & \phantom{11}\llap{0} & \phantom{47}\llap{3} & 0 & \phantom{12}\llap{1} & \phantom{37}\llap{1} & \phantom{13}\llap{0} \\
+ & W4 & GPTQ & \phantom{21}\llap{47} & \phantom{15}\llap{2} & \phantom{12}\llap{0} & \phantom{11}\llap{0} & \phantom{47}\llap{1} & 0 & \phantom{12}\llap{2} & \phantom{37}\llap{1} & \phantom{13}\llap{0} \\
+ & W4 & AWQ & \phantom{21}\llap{46} & \phantom{15}\llap{0} & \phantom{12}\llap{1} & \phantom{11}\llap{0} & \phantom{47}\llap{3} & 0 & \phantom{12}\llap{0} & \phantom{37}\llap{1} & \phantom{13}\llap{0} \\
+ & W3 & GPTQ & \phantom{21}\llap{32} & \phantom{15}\llap{8} & \phantom{12}\llap{3} & \phantom{11}\llap{3} & \phantom{47}\llap{4} & 0 & \phantom{12}\llap{3} & \phantom{37}\llap{10} & \phantom{13}\llap{1} \\
+ & W3 & AWQ & \phantom{21}\llap{20} & \phantom{15}\llap{16} & \phantom{12}\llap{5} & \phantom{11}\llap{3} & \phantom{47}\llap{6} & 0 & \phantom{12}\llap{13} & \phantom{37}\llap{7} & 13 \\
+\bottomrule
+\end{tabular}

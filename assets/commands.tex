@@ -31,9 +31,11 @@
 
 % Generated results, by file name without extension: \resultfigure{figure_rq2_memory}, \resulttable{table_rq2_pairs}.
 % Figures fill the line unless given a width; tables keep their size and shrink only when wider than the line.
+% A table's optional argument is the space on each side of a column: \resulttable[6pt]{table_rq3_workflow}.
 \newcommand{\resultfigure}[2][\linewidth]{\includegraphics[width=#1]{results/figures/#2}}
-\newcommand{\resulttable}[1]{%
+\newcommand{\resulttable}[2][4pt]{%
     \begin{adjustbox}{max width=\linewidth}%
-        \input{results/tables/#1}%
+        \setlength{\tabcolsep}{#1}%
+        \input{results/tables/#2}%
     \end{adjustbox}%
 }

@@ -8,18 +8,26 @@ Artificial intelligence (AI) tools were utilized to assist with software develop
 
 \begin{table}[h]
     \centering
-    \caption{Fidelity of each variant to its \bfsixteen{} baseline on held-out code: perplexity averaged over tokens (prompt included), KL divergence, and token flips.}
-    \label{tab:app-fidelity}
+    \caption{Memory of each variant, as the weights plus the cache of one request at the full context, and its fidelity to the \bfsixteen{} baseline on held-out code. Perplexity is averaged over all tokens, prompt included.}
+    \label{tab:app-memory-fidelity}
     \small
-    \resulttable{table_appendix_fidelity}
+    \resulttable{table_appendix_memory_fidelity}
 \end{table}
 
 \begin{table}[h]
     \centering
-    \caption{\lcb{} accuracy scores, with the half-width of the 95\% bootstrap interval and flips from \bfsixteen{}.}
-    \label{tab:app-livecodebench}
+    \caption{Accuracy change relative to \bfsixteen{}, $\pm$ the half-width of the 95\% paired bootstrap interval. These are the values of Figure~\ref{fig:rq1-scores}.}
+    \label{tab:app-accuracy-differences}
     \small
-    \resulttable{table_appendix_livecodebench}
+    \resulttable{table_appendix_accuracy_differences}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \caption{\lcb{} scores. Sampled columns cover 10 responses per problem, $\pm$ the half-width of the 95\% bootstrap interval; greedy columns cover one, with the flips from \bfsixteen{} to fail and to pass. Output tokens are the mean per sampled response.}
+    \label{tab:app-livecodebench-scores}
+    \small
+    \resulttable{table_appendix_livecodebench_scores}
 \end{table}
 
 \begin{table}[h]
@@ -27,28 +35,28 @@ Artificial intelligence (AI) tools were utilized to assist with software develop
     \caption{Share of each outcome among sampled \lcb{} responses: generation cut off at the 32,768-token limit (output limit), no code produced, code failing to parse (syntax error), incorrect test output (wrong answer), runtime errors, and response timeouts (time limit).}
     \label{tab:app-livecodebench-outcomes}
     \small
-    \resulttable{table_appendix_livecodebench_errors}
+    \resulttable{table_appendix_livecodebench_outcomes}
 \end{table}
 
 \begin{table}[h]
     \centering
-    \caption{Agent behavior on \swebench{}, including resolved rate with the half-width of its 95\% bootstrap interval, task-level flips, submission rate, exit reasons, and empty submissions as a share of all tasks.}
-    \label{tab:app-swe-bench}
+    \caption{\swebench{} accuracy $\pm$ the half-width of the 95\% bootstrap interval, flips from \bfsixteen{}, and the outcome of the 50 patches. Patches that the evaluation harness failed to grade (error), all from \qwenNineB{} variants including \bfsixteen{}, count as not resolved. With no task resolved, the bootstrap interval collapses to zero, which does not mean the accuracy is certain.}
+    \label{tab:app-swe-bench-scores}
     \small
-    \resulttable{table_appendix_swe_bench}
+    \resulttable{table_appendix_swe_bench_scores}
 \end{table}
 
 \begin{table}[h]
     \centering
-    \caption{Agent behavior of every variant on \swebench{}, as number of tasks out of 50.}
+    \caption{Agent behavior of every variant on \swebench{}, as number of tasks out of 50. An empty submission is a submitted patch with no changes.}
     \label{tab:app-workflow}
     \small
-    \resulttable{table_appendix_workflow}
+    \resulttable{table_appendix_swe_bench_workflow}
 \end{table}
 
 \begin{table}[h]
     \centering
-    \caption{\swebench{} model requests and output tokens per task, averaged over shared tasks, with differences from \bfsixteen{} and the half-width of the 95\% paired bootstrap interval.}
+    \caption{Agent effort on \swebench{}, averaged over all 50 tasks. Input tokens are summed over the requests of a task, each of which resends the conversation so far. Low values can reflect runs that failed early rather than efficient ones.}
     \label{tab:app-swe-bench-effort}
     \small
     \resulttable{table_appendix_swe_bench_effort}

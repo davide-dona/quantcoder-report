@@ -76,7 +76,7 @@ The two smaller models already struggle at full precision: \qwenFourB{} and \qwe
 Since that makes the effect of quantization harder to isolate, we focus our comparison on the 27B model.
 
 At both 8 and 4 bits, the 27B model preserves its workflow with either method: it submits 43--47 patches, with at most 2 tasks containing a loop and at most 1 containing a malformed call.
-At 3 bits, submissions drop to 32 with \gptq{} and 20 with \awq{}, and 13 of the latter are empty.
+At 3 bits, submissions drop to 32 with \gptq{} and 20 with \awq{}, and 13 of the latter are empty (Table~\ref{tab:app-workflow}).
 Both problems also become more frequent: malformed calls rise from 1 task to 10 with \gptq{} and 7 with \awq{}, and loops from 0 to 3 and 13, respectively.
 
 The smaller models show the same problems earlier and more severely (Table~\ref{tab:app-workflow}).
@@ -89,5 +89,5 @@ At 3 bits, neither model submits a single patch.
         Table~\ref{tab:app-workflow} reports all model sizes.}
     \label{tab:rq3-workflow}
     \small
-    \resulttable{table_rq3_workflow}
+    \resulttable[6pt]{table_rq3_workflow}
 \end{table}

@@ -39,11 +39,13 @@ We count flips (\%) as the share of problems whose greedy verdict changes from t
 
 On \swebench{}, a task is resolved when the agent's final patch passes the tests.
 We report accuracy as the resolved rate (\%) with a 95\% bootstrap interval, and task-level flips analogous to those on \lcb{}.
-To analyze agentic behavior, we report the share of tasks ending in:
+To analyze agentic behavior, we report the number of tasks by exit reason:
     (1) submission, whether or not the patch resolves the task,
-    (2) three consecutive responses with a missing or invalid tool call (format errors),
-    or (3) a model request exceeding the time limit (response timeout).
-We also report the share of tasks with at least one malformed response, as well as those with a loop (i.e., at least 10 consecutive identical tool calls).
+    (2) 250 model requests without a submission (request limit),
+    (3) a conversation exceeding the maximum context (context limit),
+    (4) three consecutive responses with a missing or invalid tool call (format errors),
+    or (5) a model request exceeding the time limit (response timeout).
+We also report the number of tasks with at least one malformed response, as well as those with a loop (i.e., at least 10 tool calls identical to the one just before).
 
 For Fidelity, we report the full-vocabulary KL divergence from the \bfsixteen{} baseline to the variant ($10^{-3}$ nats) and the token flip rate (\%), defined as the share of positions where the two models' most likely next tokens differ.
 Both metrics are averaged over all tokens in the held-out set, including the prompt.

@@ -1,16 +1,16 @@
-\begin{tabular}{@{}llrrrr@{}}
+\begin{tabular}{@{}llcccc@{}}
 \toprule
  &  & \multicolumn{2}{c}{Memory (GiB)} & \multicolumn{2}{c}{$\Delta$ accuracy (pp)} \\
 \cmidrule(lr){3-4} \cmidrule(lr){5-6}
-Larger & Smaller & Larger & Smaller & LiveCodeBench & SWE-bench Verified \\
+Larger & Smaller & Larger & Smaller & LiveCodeBench & SWE-bench Verified Mini \\
 \midrule
-Qwen3.5-27B GPTQ W4 & Qwen3.5-9B BF16 & 24.8 & 20.8 & 4.1 $\pm$ 3.4 & 30.0 $\pm$ 16.0 \\
-Qwen3.5-27B AWQ W4 & Qwen3.5-9B BF16 & 24.9 & 20.8 & 8.9 $\pm$ 3.9 & 26.0 $\pm$ 15.0 \\
-Qwen3.5-27B GPTQ W3 & Qwen3.5-9B BF16 & 21.9 & 20.8 & 1.8 $\pm$ 3.6 & 14.0 $\pm$ 14.0 \\
-Qwen3.5-27B AWQ W3 & Qwen3.5-9B BF16 & 22.0 & 20.8 & $-$6.1 $\pm$ 3.8 & $-$22.0 $\pm$ 14.0 \\
-Qwen3.5-9B GPTQ W4 & Qwen3.5-4B BF16 & 11.2 & 12.0 & 4.9 $\pm$ 3.4 & $-$24.0 $\pm$ 13.0 \\
-Qwen3.5-9B AWQ W4 & Qwen3.5-4B BF16 & 11.3 & 12.0 & 8.5 $\pm$ 3.4 & $-$6.0 $\pm$ 16.0 \\
-Qwen3.5-9B GPTQ W3 & Qwen3.5-4B BF16 & 10.4 & 12.0 & $-$11.8 $\pm$ 4.7 & $-$32.0 $\pm$ 12.0 \\
-Qwen3.5-9B AWQ W3 & Qwen3.5-4B BF16 & 10.4 & 12.0 & $-$7.0 $\pm$ 4.5 & $-$32.0 $\pm$ 12.0 \\
+Qwen3.5-27B GPTQ W4 & Qwen3.5-9B BF16 & 24.8 & 20.8 & \phantom{$-$11.8 $\pm$ 4.7}\llap{4.1 $\pm$ 3.4} & \phantom{$-$22.0 $\pm$ 14.0}\llap{30.0 $\pm$ 16.0} \\
+Qwen3.5-27B AWQ W4 & Qwen3.5-9B BF16 & \phantom{24.8}\llap{24.9} & 20.8 & \phantom{$-$11.8 $\pm$ 4.7}\llap{8.9 $\pm$ 3.9} & \phantom{$-$22.0 $\pm$ 14.0}\llap{26.0 $\pm$ 15.0} \\
+Qwen3.5-27B GPTQ W3 & Qwen3.5-9B BF16 & \phantom{24.8}\llap{21.9} & 20.8 & \phantom{$-$11.8 $\pm$ 4.7}\llap{1.8 $\pm$ 3.6} & \phantom{$-$22.0 $\pm$ 14.0}\llap{14.0 $\pm$ 14.0} \\
+Qwen3.5-27B AWQ W3 & Qwen3.5-9B BF16 & \phantom{24.8}\llap{22.0} & 20.8 & \phantom{$-$11.8 $\pm$ 4.7}\llap{$-$6.1 $\pm$ 3.8} & $-$22.0 $\pm$ 14.0 \\
+Qwen3.5-9B GPTQ W4 & Qwen3.5-4B BF16 & \phantom{24.8}\llap{11.2} & \phantom{20.8}\llap{12.0} & \phantom{$-$11.8 $\pm$ 4.7}\llap{4.9 $\pm$ 3.4} & \phantom{$-$22.0 $\pm$ 14.0}\llap{$-$24.0 $\pm$ 13.0} \\
+Qwen3.5-9B AWQ W4 & Qwen3.5-4B BF16 & \phantom{24.8}\llap{11.3} & \phantom{20.8}\llap{12.0} & \phantom{$-$11.8 $\pm$ 4.7}\llap{8.5 $\pm$ 3.4} & \phantom{$-$22.0 $\pm$ 14.0}\llap{$-$6.0 $\pm$ 16.0} \\
+Qwen3.5-9B GPTQ W3 & Qwen3.5-4B BF16 & \phantom{24.8}\llap{10.4} & \phantom{20.8}\llap{12.0} & $-$11.8 $\pm$ 4.7 & \phantom{$-$22.0 $\pm$ 14.0}\llap{$-$32.0 $\pm$ 12.0} \\
+Qwen3.5-9B AWQ W3 & Qwen3.5-4B BF16 & \phantom{24.8}\llap{10.4} & \phantom{20.8}\llap{12.0} & \phantom{$-$11.8 $\pm$ 4.7}\llap{$-$7.0 $\pm$ 4.5} & \phantom{$-$22.0 $\pm$ 14.0}\llap{$-$32.0 $\pm$ 12.0} \\
 \bottomrule
 \end{tabular}
