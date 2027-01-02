@@ -1,0 +1,31 @@
+\begin{tabular}{@{}lllccccccc@{}}
+\toprule
+ &  &  &  & \multicolumn{6}{c}{Errors (\%)} \\
+\cmidrule(lr){5-10}
+Model & Precision & Method & \begin{tabular}[b]{@{}c@{}}Passed \\ (\%)\end{tabular} & \begin{tabular}[b]{@{}c@{}}Output \\ limit\end{tabular} & \begin{tabular}[b]{@{}c@{}}No \\ code\end{tabular} & \begin{tabular}[b]{@{}c@{}}Syntax \\ error\end{tabular} & \begin{tabular}[b]{@{}c@{}}Wrong \\ answer\end{tabular} & \begin{tabular}[b]{@{}c@{}}Runtime \\ error\end{tabular} & \begin{tabular}[b]{@{}c@{}}Time \\ limit\end{tabular} \\
+\midrule
+\multirow{7}{*}{Qwen3.5-4B} & BF16 & - & 39.2 & \phantom{10.0}\llap{9.2} & \phantom{14.7}\llap{0.5} & \phantom{15.6}\llap{1.8} & 39.2 & 7.1 & 3.1 \\
+ & W8 & GPTQ & 39.2 & 10.0 & \phantom{14.7}\llap{0.8} & \phantom{15.6}\llap{1.2} & \phantom{39.2}\llap{39.7} & \phantom{7.1}\llap{6.1} & \phantom{3.1}\llap{3.0} \\
+ & W8 & AWQ & \phantom{39.2}\llap{38.1} & \phantom{10.0}\llap{8.5} & \phantom{14.7}\llap{0.2} & \phantom{15.6}\llap{0.8} & \phantom{39.2}\llap{42.0} & 7.1 & \phantom{3.1}\llap{3.3} \\
+ & W4 & GPTQ & \phantom{39.2}\llap{35.4} & \phantom{10.0}\llap{9.8} & \phantom{14.7}\llap{2.4} & \phantom{15.6}\llap{1.8} & \phantom{39.2}\llap{40.5} & \phantom{7.1}\llap{7.0} & 3.1 \\
+ & W4 & AWQ & \phantom{39.2}\llap{39.8} & \phantom{10.0}\llap{29.3} & \phantom{14.7}\llap{0.2} & \phantom{15.6}\llap{1.8} & \phantom{39.2}\llap{23.6} & \phantom{7.1}\llap{3.8} & \phantom{3.1}\llap{1.6} \\
+ & W3 & GPTQ & \phantom{39.2}\llap{22.4} & \phantom{10.0}\llap{35.4} & \phantom{14.7}\llap{3.2} & \phantom{15.6}\llap{4.8} & \phantom{39.2}\llap{26.9} & \phantom{7.1}\llap{4.3} & 3.1 \\
+ & W3 & AWQ & \phantom{39.2}\llap{11.8} & \phantom{10.0}\llap{49.7} & 14.7 & \phantom{15.6}\llap{7.6} & \phantom{39.2}\llap{11.6} & \phantom{7.1}\llap{2.9} & \phantom{3.1}\llap{1.6} \\
+\midrule
+\multirow{7}{*}{Qwen3.5-9B} & BF16 & - & \phantom{39.2}\llap{51.1} & \phantom{10.0}\llap{2.2} & \phantom{14.7}\llap{0.1} & \phantom{15.6}\llap{0.5} & \phantom{39.2}\llap{39.5} & \phantom{7.1}\llap{4.2} & \phantom{3.1}\llap{2.4} \\
+ & W8 & GPTQ & \phantom{39.2}\llap{51.0} & \phantom{10.0}\llap{1.4} & \phantom{14.7}\llap{0.0} & \phantom{15.6}\llap{0.5} & \phantom{39.2}\llap{40.2} & \phantom{7.1}\llap{4.4} & \phantom{3.1}\llap{2.6} \\
+ & W8 & AWQ & \phantom{39.2}\llap{51.1} & \phantom{10.0}\llap{1.1} & \phantom{14.7}\llap{0.1} & \phantom{15.6}\llap{0.2} & \phantom{39.2}\llap{41.6} & \phantom{7.1}\llap{3.3} & \phantom{3.1}\llap{2.6} \\
+ & W4 & GPTQ & \phantom{39.2}\llap{44.0} & \phantom{10.0}\llap{2.6} & \phantom{14.7}\llap{0.0} & \phantom{15.6}\llap{2.0} & \phantom{39.2}\llap{44.3} & \phantom{7.1}\llap{5.3} & \phantom{3.1}\llap{1.8} \\
+ & W4 & AWQ & \phantom{39.2}\llap{47.6} & \phantom{10.0}\llap{3.5} & \phantom{14.7}\llap{0.0} & \phantom{15.6}\llap{1.3} & \phantom{39.2}\llap{39.8} & \phantom{7.1}\llap{5.6} & \phantom{3.1}\llap{2.1} \\
+ & W3 & GPTQ & \phantom{39.2}\llap{27.3} & \phantom{10.0}\llap{31.7} & \phantom{14.7}\llap{0.1} & 15.6 & \phantom{39.2}\llap{21.6} & \phantom{7.1}\llap{1.9} & \phantom{3.1}\llap{1.8} \\
+ & W3 & AWQ & \phantom{39.2}\llap{32.1} & \phantom{10.0}\llap{39.9} & \phantom{14.7}\llap{0.4} & \phantom{15.6}\llap{14.2} & \phantom{39.2}\llap{10.2} & \phantom{7.1}\llap{1.5} & \phantom{3.1}\llap{1.7} \\
+\midrule
+\multirow{7}{*}{Qwen3.5-27B} & BF16 & - & \phantom{39.2}\llap{59.2} & \phantom{10.0}\llap{2.8} & \phantom{14.7}\llap{0.5} & \phantom{15.6}\llap{0.6} & \phantom{39.2}\llap{31.3} & \phantom{7.1}\llap{2.0} & \phantom{3.1}\llap{3.7} \\
+ & W8 & GPTQ & \phantom{39.2}\llap{57.8} & \phantom{10.0}\llap{3.7} & \phantom{14.7}\llap{0.3} & \phantom{15.6}\llap{0.8} & \phantom{39.2}\llap{32.6} & \phantom{7.1}\llap{1.6} & \phantom{3.1}\llap{3.3} \\
+ & W8 & AWQ & \phantom{39.2}\llap{56.6} & \phantom{10.0}\llap{2.7} & \phantom{14.7}\llap{0.6} & \phantom{15.6}\llap{0.7} & \phantom{39.2}\llap{34.0} & \phantom{7.1}\llap{1.5} & \phantom{3.1}\llap{3.9} \\
+ & W4 & GPTQ & \phantom{39.2}\llap{55.3} & \phantom{10.0}\llap{0.8} & \phantom{14.7}\llap{1.7} & \phantom{15.6}\llap{0.3} & \phantom{39.2}\llap{36.6} & \phantom{7.1}\llap{2.0} & \phantom{3.1}\llap{3.3} \\
+ & W4 & AWQ & \phantom{39.2}\llap{60.1} & \phantom{10.0}\llap{2.3} & \phantom{14.7}\llap{0.8} & \phantom{15.6}\llap{0.7} & \phantom{39.2}\llap{30.8} & \phantom{7.1}\llap{1.7} & \phantom{3.1}\llap{3.6} \\
+ & W3 & GPTQ & \phantom{39.2}\llap{53.0} & \phantom{10.0}\llap{1.3} & \phantom{14.7}\llap{1.0} & \phantom{15.6}\llap{1.1} & \phantom{39.2}\llap{35.3} & \phantom{7.1}\llap{3.3} & \phantom{3.1}\llap{5.1} \\
+ & W3 & AWQ & \phantom{39.2}\llap{45.0} & \phantom{10.0}\llap{13.6} & \phantom{14.7}\llap{0.8} & \phantom{15.6}\llap{9.5} & \phantom{39.2}\llap{25.2} & \phantom{7.1}\llap{1.8} & \phantom{3.1}\llap{4.1} \\
+\bottomrule
+\end{tabular}

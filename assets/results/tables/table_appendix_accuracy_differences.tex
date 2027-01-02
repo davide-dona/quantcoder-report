@@ -1,0 +1,31 @@
+\begin{tabular}{@{}lllcc@{}}
+\toprule
+ &  &  & \multicolumn{2}{c}{$\Delta$ accuracy (pp)} \\
+\cmidrule(lr){4-5}
+Model & Precision & Method & LiveCodeBench & SWE-bench Verified Mini \\
+\midrule
+\multirow{7}{*}{Qwen3.5-4B} & BF16 & - & \phantom{$-$16.8 $\pm$ 4.6}\llap{-} & \phantom{$-$22.0 $\pm$ 13.0}\llap{-} \\
+ & W8 & GPTQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{0.0 $\pm$ 2.1} & \phantom{$-$22.0 $\pm$ 13.0}\llap{$-$4.0 $\pm$ 14.0} \\
+ & W8 & AWQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{$-$1.1 $\pm$ 2.0} & \phantom{$-$22.0 $\pm$ 13.0}\llap{$-$4.0 $\pm$ 11.0} \\
+ & W4 & GPTQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{$-$3.7 $\pm$ 3.1} & $-$22.0 $\pm$ 13.0 \\
+ & W4 & AWQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{0.6 $\pm$ 3.8} & \phantom{$-$22.0 $\pm$ 13.0}\llap{$-$12.0 $\pm$ 14.0} \\
+ & W3 & GPTQ & $-$16.8 $\pm$ 4.6 & \phantom{$-$22.0 $\pm$ 13.0}\llap{$-$32.0 $\pm$ 12.0} \\
+ & W3 & AWQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{$-$27.4 $\pm$ 5.7} & \phantom{$-$22.0 $\pm$ 13.0}\llap{$-$32.0 $\pm$ 12.0} \\
+\midrule
+\multirow{7}{*}{Qwen3.5-9B} & BF16 & - & \phantom{$-$16.8 $\pm$ 4.6}\llap{-} & \phantom{$-$22.0 $\pm$ 13.0}\llap{-} \\
+ & W8 & GPTQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{$-$0.2 $\pm$ 2.0} & \phantom{$-$22.0 $\pm$ 13.0}\llap{4.0 $\pm$ 14.0} \\
+ & W8 & AWQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{0.0 $\pm$ 2.0} & \phantom{$-$22.0 $\pm$ 13.0}\llap{$-$4.0 $\pm$ 11.0} \\
+ & W4 & GPTQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{$-$7.1 $\pm$ 2.6} & \phantom{$-$22.0 $\pm$ 13.0}\llap{$-$22.0 $\pm$ 14.0} \\
+ & W4 & AWQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{$-$3.5 $\pm$ 2.6} & \phantom{$-$22.0 $\pm$ 13.0}\llap{$-$4.0 $\pm$ 16.0} \\
+ & W3 & GPTQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{$-$23.8 $\pm$ 5.3} & \phantom{$-$22.0 $\pm$ 13.0}\llap{$-$30.0 $\pm$ 12.0} \\
+ & W3 & AWQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{$-$19.0 $\pm$ 4.5} & \phantom{$-$22.0 $\pm$ 13.0}\llap{$-$30.0 $\pm$ 12.0} \\
+\midrule
+\multirow{7}{*}{Qwen3.5-27B} & BF16 & - & \phantom{$-$16.8 $\pm$ 4.6}\llap{-} & \phantom{$-$22.0 $\pm$ 13.0}\llap{-} \\
+ & W8 & GPTQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{$-$1.4 $\pm$ 2.2} & \phantom{$-$22.0 $\pm$ 13.0}\llap{0.0 $\pm$ 10.0} \\
+ & W8 & AWQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{$-$2.5 $\pm$ 2.1} & \phantom{$-$22.0 $\pm$ 13.0}\llap{4.0 $\pm$ 10.0} \\
+ & W4 & GPTQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{$-$3.9 $\pm$ 2.7} & \phantom{$-$22.0 $\pm$ 13.0}\llap{4.0 $\pm$ 12.0} \\
+ & W4 & AWQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{0.9 $\pm$ 2.6} & \phantom{$-$22.0 $\pm$ 13.0}\llap{0.0 $\pm$ 12.0} \\
+ & W3 & GPTQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{$-$6.2 $\pm$ 3.4} & \phantom{$-$22.0 $\pm$ 13.0}\llap{$-$12.0 $\pm$ 13.0} \\
+ & W3 & AWQ & \phantom{$-$16.8 $\pm$ 4.6}\llap{$-$14.1 $\pm$ 4.5} & \phantom{$-$22.0 $\pm$ 13.0}\llap{$-$48.0 $\pm$ 14.0} \\
+\bottomrule
+\end{tabular}

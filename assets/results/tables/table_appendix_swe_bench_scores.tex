@@ -1,0 +1,31 @@
+\begin{tabular}{@{}lllccccccc@{}}
+\toprule
+ &  &  &  & \multicolumn{2}{c}{Flips (\%)} & \multicolumn{4}{c}{Patch outcome (tasks)} \\
+\cmidrule(lr){5-6} \cmidrule(lr){7-10}
+Model & Precision & Method & \begin{tabular}[b]{@{}c@{}}Accuracy \\ (\%)\end{tabular} & To fail & To pass & Resolved & Unresolved & Empty & Error \\
+\midrule
+\multirow{7}{*}{Qwen3.5-4B} & BF16 & - & 32.0 $\pm$ 13.0 & \phantom{14.0}\llap{-} & \phantom{10.0}\llap{-} & 16 & \phantom{17}\llap{4} & 30 & 0 \\
+ & W8 & GPTQ & \phantom{32.0 $\pm$ 13.0}\llap{28.0 $\pm$ 12.0} & 14.0 & 10.0 & \phantom{16}\llap{14} & \phantom{17}\llap{8} & \phantom{30}\llap{28} & 0 \\
+ & W8 & AWQ & \phantom{32.0 $\pm$ 13.0}\llap{28.0 $\pm$ 12.0} & \phantom{14.0}\llap{10.0} & \phantom{10.0}\llap{6.0} & \phantom{16}\llap{14} & \phantom{17}\llap{6} & 30 & 0 \\
+ & W4 & GPTQ & \phantom{32.0 $\pm$ 13.0}\llap{10.0 $\pm$ 8.0} & \phantom{14.0}\llap{24.0} & \phantom{10.0}\llap{2.0} & \phantom{16}\llap{5} & \phantom{17}\llap{4} & \phantom{30}\llap{41} & 0 \\
+ & W4 & AWQ & \phantom{32.0 $\pm$ 13.0}\llap{20.0 $\pm$ 11.0} & \phantom{14.0}\llap{18.0} & \phantom{10.0}\llap{6.0} & \phantom{16}\llap{10} & \phantom{17}\llap{1} & \phantom{30}\llap{39} & 0 \\
+ & W3 & GPTQ & \phantom{32.0 $\pm$ 13.0}\llap{0.0 $\pm$ 0.0} & \phantom{14.0}\llap{32.0} & \phantom{10.0}\llap{0.0} & \phantom{16}\llap{0} & \phantom{17}\llap{0} & \phantom{30}\llap{50} & 0 \\
+ & W3 & AWQ & \phantom{32.0 $\pm$ 13.0}\llap{0.0 $\pm$ 0.0} & \phantom{14.0}\llap{32.0} & \phantom{10.0}\llap{0.0} & \phantom{16}\llap{0} & \phantom{17}\llap{0} & \phantom{30}\llap{50} & 0 \\
+\midrule
+\multirow{7}{*}{Qwen3.5-9B} & BF16 & - & \phantom{32.0 $\pm$ 13.0}\llap{30.0 $\pm$ 13.0} & \phantom{14.0}\llap{-} & \phantom{10.0}\llap{-} & \phantom{16}\llap{15} & \phantom{17}\llap{6} & \phantom{30}\llap{26} & \phantom{0}\llap{3} \\
+ & W8 & GPTQ & \phantom{32.0 $\pm$ 13.0}\llap{34.0 $\pm$ 13.0} & \phantom{14.0}\llap{10.0} & \phantom{10.0}\llap{14.0} & \phantom{16}\llap{17} & \phantom{17}\llap{7} & \phantom{30}\llap{24} & \phantom{0}\llap{2} \\
+ & W8 & AWQ & \phantom{32.0 $\pm$ 13.0}\llap{26.0 $\pm$ 12.0} & \phantom{14.0}\llap{10.0} & \phantom{10.0}\llap{6.0} & \phantom{16}\llap{13} & \phantom{17}\llap{8} & \phantom{30}\llap{24} & \phantom{0}\llap{5} \\
+ & W4 & GPTQ & \phantom{32.0 $\pm$ 13.0}\llap{8.0 $\pm$ 7.0} & \phantom{14.0}\llap{26.0} & \phantom{10.0}\llap{4.0} & \phantom{16}\llap{4} & \phantom{17}\llap{1} & \phantom{30}\llap{45} & 0 \\
+ & W4 & AWQ & \phantom{32.0 $\pm$ 13.0}\llap{26.0 $\pm$ 12.0} & \phantom{14.0}\llap{18.0} & \phantom{10.0}\llap{14.0} & \phantom{16}\llap{13} & \phantom{17}\llap{9} & \phantom{30}\llap{24} & \phantom{0}\llap{4} \\
+ & W3 & GPTQ & \phantom{32.0 $\pm$ 13.0}\llap{0.0 $\pm$ 0.0} & \phantom{14.0}\llap{30.0} & \phantom{10.0}\llap{0.0} & \phantom{16}\llap{0} & \phantom{17}\llap{0} & \phantom{30}\llap{50} & 0 \\
+ & W3 & AWQ & \phantom{32.0 $\pm$ 13.0}\llap{0.0 $\pm$ 0.0} & \phantom{14.0}\llap{30.0} & \phantom{10.0}\llap{0.0} & \phantom{16}\llap{0} & \phantom{17}\llap{0} & \phantom{30}\llap{50} & 0 \\
+\midrule
+\multirow{7}{*}{Qwen3.5-27B} & BF16 & - & \phantom{32.0 $\pm$ 13.0}\llap{56.0 $\pm$ 14.0} & \phantom{14.0}\llap{-} & \phantom{10.0}\llap{-} & \phantom{16}\llap{28} & 17 & \phantom{30}\llap{5} & 0 \\
+ & W8 & GPTQ & \phantom{32.0 $\pm$ 13.0}\llap{56.0 $\pm$ 14.0} & \phantom{14.0}\llap{6.0} & \phantom{10.0}\llap{6.0} & \phantom{16}\llap{28} & \phantom{17}\llap{15} & \phantom{30}\llap{7} & 0 \\
+ & W8 & AWQ & \phantom{32.0 $\pm$ 13.0}\llap{60.0 $\pm$ 14.0} & \phantom{14.0}\llap{4.0} & \phantom{10.0}\llap{8.0} & \phantom{16}\llap{30} & \phantom{17}\llap{15} & \phantom{30}\llap{5} & 0 \\
+ & W4 & GPTQ & \phantom{32.0 $\pm$ 13.0}\llap{60.0 $\pm$ 14.0} & \phantom{14.0}\llap{8.0} & \phantom{10.0}\llap{12.0} & \phantom{16}\llap{30} & 17 & \phantom{30}\llap{3} & 0 \\
+ & W4 & AWQ & \phantom{32.0 $\pm$ 13.0}\llap{56.0 $\pm$ 14.0} & \phantom{14.0}\llap{8.0} & \phantom{10.0}\llap{8.0} & \phantom{16}\llap{28} & \phantom{17}\llap{18} & \phantom{30}\llap{4} & 0 \\
+ & W3 & GPTQ & \phantom{32.0 $\pm$ 13.0}\llap{44.0 $\pm$ 14.0} & \phantom{14.0}\llap{18.0} & \phantom{10.0}\llap{6.0} & \phantom{16}\llap{22} & \phantom{17}\llap{9} & \phantom{30}\llap{19} & 0 \\
+ & W3 & AWQ & \phantom{32.0 $\pm$ 13.0}\llap{8.0 $\pm$ 7.0} & \phantom{14.0}\llap{48.0} & \phantom{10.0}\llap{0.0} & \phantom{16}\llap{4} & \phantom{17}\llap{3} & \phantom{30}\llap{43} & 0 \\
+\bottomrule
+\end{tabular}

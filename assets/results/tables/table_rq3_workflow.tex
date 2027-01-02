@@ -1,15 +1,15 @@
-\begin{tabular}{@{}llrrrrrr@{}}
+\begin{tabular}{@{}llcccccccc@{}}
 \toprule
- &  & \multicolumn{3}{c}{Exit reason} & \multicolumn{2}{c}{Tasks with} &  \\
-\cmidrule(lr){3-5} \cmidrule(lr){6-7}
-Precision & Method & Submit & Format errors & Response timeout & Loop & Malformed call & Resolved \\
+ &  & \multicolumn{5}{c}{Exit reason} & \multicolumn{2}{c}{Tasks with} &  \\
+\cmidrule(lr){3-7} \cmidrule(lr){8-9}
+Precision & Method & Submission & \begin{tabular}[b]{@{}c@{}}Request \\ limit\end{tabular} & \begin{tabular}[b]{@{}c@{}}Context \\ limit\end{tabular} & \begin{tabular}[b]{@{}c@{}}Format \\ errors\end{tabular} & \begin{tabular}[b]{@{}c@{}}Response \\ timeout\end{tabular} & Loop & \begin{tabular}[b]{@{}c@{}}Malformed \\ call\end{tabular} & Resolved \\
 \midrule
-BF16 & - & 45 & 0 & 4 & 0 & 1 & 28 \\
-W8 & GPTQ & 43 & 0 & 6 & 1 & 0 & 28 \\
-W8 & AWQ & 45 & 0 & 3 & 1 & 1 & 30 \\
-W4 & GPTQ & 47 & 0 & 1 & 2 & 1 & 30 \\
-W4 & AWQ & 46 & 0 & 3 & 0 & 1 & 28 \\
-W3 & GPTQ & 32 & 3 & 4 & 3 & 10 & 22 \\
-W3 & AWQ & 20 & 3 & 6 & 13 & 7 & 4 \\
+BF16 & - & 45 & \phantom{16}\llap{1} & 0 & 0 & 4 & \phantom{13}\llap{0} & \phantom{10}\llap{1} & 28 \\
+W8 & GPTQ & \phantom{45}\llap{43} & \phantom{16}\llap{1} & 0 & 0 & \phantom{4}\llap{6} & \phantom{13}\llap{1} & \phantom{10}\llap{0} & 28 \\
+W8 & AWQ & 45 & \phantom{16}\llap{1} & \phantom{0}\llap{1} & 0 & \phantom{4}\llap{3} & \phantom{13}\llap{1} & \phantom{10}\llap{1} & \phantom{28}\llap{30} \\
+W4 & GPTQ & \phantom{45}\llap{47} & \phantom{16}\llap{2} & 0 & 0 & \phantom{4}\llap{1} & \phantom{13}\llap{2} & \phantom{10}\llap{1} & \phantom{28}\llap{30} \\
+W4 & AWQ & \phantom{45}\llap{46} & \phantom{16}\llap{0} & \phantom{0}\llap{1} & 0 & \phantom{4}\llap{3} & \phantom{13}\llap{0} & \phantom{10}\llap{1} & 28 \\
+W3 & GPTQ & \phantom{45}\llap{32} & \phantom{16}\llap{8} & \phantom{0}\llap{3} & \phantom{0}\llap{3} & 4 & \phantom{13}\llap{3} & 10 & \phantom{28}\llap{22} \\
+W3 & AWQ & \phantom{45}\llap{20} & 16 & \phantom{0}\llap{5} & \phantom{0}\llap{3} & \phantom{4}\llap{6} & 13 & \phantom{10}\llap{7} & \phantom{28}\llap{4} \\
 \bottomrule
 \end{tabular}

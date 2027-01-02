@@ -1,0 +1,31 @@
+\begin{tabular}{@{}lllcccccc@{}}
+\toprule
+ &  &  & \multicolumn{3}{c}{Memory (GiB)} &  &  &  \\
+\cmidrule(lr){4-6}
+Model & Precision & Method & Weights & Cache & Total & Perplexity & \begin{tabular}[b]{@{}c@{}}KL divergence \\ ($10^{-3}$ nats)\end{tabular} & \begin{tabular}[b]{@{}c@{}}Token flip rate \\ (\%)\end{tabular} \\
+\midrule
+\multirow{7}{*}{Qwen3.5-4B} & BF16 & - & \phantom{16.7}\llap{7.9} & 4.0 & 12.0 & 2.831 & \phantom{179.2}\llap{-} & \phantom{11.6}\llap{-} \\
+ & W8 & GPTQ & \phantom{16.7}\llap{4.7} & 4.0 & \phantom{12.0}\llap{8.8} & \phantom{2.831}\llap{2.830} & \phantom{179.2}\llap{6.6} & \phantom{11.6}\llap{1.0} \\
+ & W8 & AWQ & \phantom{16.7}\llap{4.8} & 4.0 & \phantom{12.0}\llap{8.8} & \phantom{2.831}\llap{2.830} & \phantom{179.2}\llap{9.7} & \phantom{11.6}\llap{1.3} \\
+ & W4 & GPTQ & \phantom{16.7}\llap{3.0} & 4.0 & \phantom{12.0}\llap{7.1} & \phantom{2.831}\llap{2.833} & \phantom{179.2}\llap{98.2} & \phantom{11.6}\llap{5.8} \\
+ & W4 & AWQ & \phantom{16.7}\llap{3.0} & 4.0 & \phantom{12.0}\llap{7.1} & \phantom{2.831}\llap{2.917} & 179.2 & \phantom{11.6}\llap{8.9} \\
+ & W3 & GPTQ & \phantom{16.7}\llap{2.5} & 4.0 & \phantom{12.0}\llap{6.6} & \phantom{2.831}\llap{2.785} & \phantom{179.2}\llap{253.4} & 11.6 \\
+ & W3 & AWQ & \phantom{16.7}\llap{2.5} & 4.0 & \phantom{12.0}\llap{6.6} & \phantom{2.831}\llap{2.782} & \phantom{179.2}\llap{480.2} & \phantom{11.6}\llap{17.8} \\
+\midrule
+\multirow{7}{*}{Qwen3.5-9B} & BF16 & - & 16.7 & 4.0 & \phantom{12.0}\llap{20.8} & \phantom{2.831}\llap{2.588} & \phantom{179.2}\llap{-} & \phantom{11.6}\llap{-} \\
+ & W8 & GPTQ & \phantom{16.7}\llap{10.4} & 4.0 & \phantom{12.0}\llap{14.4} & \phantom{2.831}\llap{2.589} & \phantom{179.2}\llap{3.8} & \phantom{11.6}\llap{0.9} \\
+ & W8 & AWQ & \phantom{16.7}\llap{10.5} & 4.0 & \phantom{12.0}\llap{14.5} & \phantom{2.831}\llap{2.607} & \phantom{179.2}\llap{7.8} & \phantom{11.6}\llap{1.2} \\
+ & W4 & GPTQ & \phantom{16.7}\llap{7.2} & 4.0 & \phantom{12.0}\llap{11.2} & \phantom{2.831}\llap{2.602} & \phantom{179.2}\llap{61.0} & \phantom{11.6}\llap{4.7} \\
+ & W4 & AWQ & \phantom{16.7}\llap{7.2} & 4.0 & \phantom{12.0}\llap{11.3} & \phantom{2.831}\llap{2.623} & \phantom{179.2}\llap{111.2} & \phantom{11.6}\llap{7.1} \\
+ & W3 & GPTQ & \phantom{16.7}\llap{6.4} & 4.0 & \phantom{12.0}\llap{10.4} & \phantom{2.831}\llap{2.644} & \phantom{179.2}\llap{170.5} & \phantom{11.6}\llap{9.4} \\
+ & W3 & AWQ & \phantom{16.7}\llap{6.4} & 4.0 & \phantom{12.0}\llap{10.4} & \phantom{2.831}\llap{2.619} & \phantom{179.2}\llap{329.1} & \phantom{11.6}\llap{14.9} \\
+\midrule
+\multirow{7}{*}{Qwen3.5-27B} & BF16 & - & \phantom{16.7}\llap{50.3} & \phantom{4.0}\llap{8.1} & \phantom{12.0}\llap{58.4} & \phantom{2.831}\llap{2.485} & \phantom{179.2}\llap{-} & \phantom{11.6}\llap{-} \\
+ & W8 & GPTQ & \phantom{16.7}\llap{27.9} & \phantom{4.0}\llap{8.1} & \phantom{12.0}\llap{36.0} & \phantom{2.831}\llap{2.485} & \phantom{179.2}\llap{4.6} & \phantom{11.6}\llap{0.7} \\
+ & W8 & AWQ & \phantom{16.7}\llap{28.1} & \phantom{4.0}\llap{8.1} & \phantom{12.0}\llap{36.2} & \phantom{2.831}\llap{2.491} & \phantom{179.2}\llap{6.7} & \phantom{11.6}\llap{0.9} \\
+ & W4 & GPTQ & 16.7 & \phantom{4.0}\llap{8.1} & \phantom{12.0}\llap{24.8} & \phantom{2.831}\llap{2.492} & \phantom{179.2}\llap{51.3} & \phantom{11.6}\llap{3.4} \\
+ & W4 & AWQ & \phantom{16.7}\llap{16.8} & \phantom{4.0}\llap{8.1} & \phantom{12.0}\llap{24.9} & \phantom{2.831}\llap{2.485} & \phantom{179.2}\llap{70.4} & \phantom{11.6}\llap{4.5} \\
+ & W3 & GPTQ & \phantom{16.7}\llap{13.8} & \phantom{4.0}\llap{8.1} & \phantom{12.0}\llap{21.9} & \phantom{2.831}\llap{2.524} & \phantom{179.2}\llap{125.8} & \phantom{11.6}\llap{6.6} \\
+ & W3 & AWQ & \phantom{16.7}\llap{13.8} & \phantom{4.0}\llap{8.1} & \phantom{12.0}\llap{22.0} & \phantom{2.831}\llap{2.505} & \phantom{179.2}\llap{172.2} & \phantom{11.6}\llap{9.1} \\
+\bottomrule
+\end{tabular}
